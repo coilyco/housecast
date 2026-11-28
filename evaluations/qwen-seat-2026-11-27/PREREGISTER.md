@@ -82,3 +82,19 @@ untouched fixture and passes on a hand solution (23 passed).
 ## Budget
 
 $0 API spend, local model. EXPECTED tower GPU time 60 to 120 minutes.
+
+## Amendment stamped 2026-11-28T01:59:11Z, after the default arm and before any off arm
+
+COI-3817 (agent-proxy `886918f`) went live at about 01:44Z. Verified at
+01:58:54Z: `reasoning_effort:"none"` through the route gave 0 reasoning chars and
+4 completion tokens. The same probe without it gave 43 chars and 42 tokens,
+which is unchanged from before the rollout. The default arm ran on the old pod.
+Requests without the field behave the same, per eng-platform and the control probe.
+
+* New arm `off`: opencode sends `reasoningEffort: "none"` via
+  `runner/opencode-qwen-off.json`. Same tasks, same 3 reps, plus T11.
+* Order: nothink, off, T11 (default, nothink, off), ctx probe, idle speed, held speed.
+* P4b (EXPECTED): off output tokens per task at least 50% below default, and
+  completion within 3 runs of default (30/30).
+* Default arm result, known at this stamp: 30/30 completed, 0 malformed, 0 length.
+  P1 to P3 are already settled and are not restated.

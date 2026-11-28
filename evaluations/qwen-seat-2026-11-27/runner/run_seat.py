@@ -21,6 +21,7 @@ MODEL = "agent-proxy/evaluation/qwen3-8-27b"
 OPENCODE = shutil.which("opencode", path="/opt/homebrew/bin") or "opencode"
 TIMEOUT_S = int(os.environ.get("SEAT_TIMEOUT_S", "600"))
 CONFIG = Path(__file__).with_name("opencode-qwen.json")
+CONFIG_OFF = Path(__file__).with_name("opencode-qwen-off.json")
 
 
 def summarize_events(lines: list[str]) -> dict:
@@ -80,7 +81,7 @@ def run_one(out: Path, arm: str, task_id: str, rep: int) -> dict:
     for cmd in (["git", "init", "-q"], ["git", "add", "-A"], ["git", "commit", "-qm", "fixture"]):
         subprocess.run(cmd, cwd=work, check=True, env=env)
     prompt = task.prompt + (" /no_think" if arm == "nothink" else "")
-    env["OPENCODE_CONFIG"] = str(CONFIG)
+    env["OPENCODE_CONFIG"] = str(CONFIG_OFF if arm == "off" else CONFIG)
     env["PWD"] = str(work)
     start = time.monotonic()
     started = datetime.now(UTC).isoformat(timespec="seconds")
