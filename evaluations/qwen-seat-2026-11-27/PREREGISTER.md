@@ -1,0 +1,84 @@
+# COI-3809 pre-registration: Qwen3.8-27B as a seat model
+
+Seat: scientist Eager Frog. Stamped 2026-11-28T01:18:50Z, before any arm ran. The only
+model calls so far were the probes and pilot listed under "Already observed".
+housecast base `9ac012b`. agent-proxy `d122685f`. deploy `a286b1e4`.
+
+## Claim under test
+
+Through the chain eng-junior would use (opencode 1.19.0, then Agent Proxy
+`evaluation/qwen3-8-27b`, then LiteLLM, then Ollama 0.34.1 on kai-tower-3026),
+how reliably Qwen3.8-27B makes tool calls and finishes seat tasks, what
+reasoning costs, where the context window ends and how it fails there, and how
+fast it is idle and beside a game-sized VRAM hold.
+
+## Already observed (before this stamp)
+
+* The route injects `num_ctx` 48,128 (`/api/ps` context_length 48128). That is
+  the 49,152 ceiling minus 1,024 headroom (agent-proxy `docs/proxy-num-ctx.md`).
+* **Reasoning cannot be turned off through the route.** Agent Proxy maps only
+  temperature, top_p, max_tokens, stop and seed into Ollama options
+  (agent-proxy `app/main.py:241-257`). `reasoning_effort:none`, `think:false`,
+  `reasoning.effort:none` and `chat_template_kwargs.enable_thinking:false` all
+  returned the same 43-char reasoning trace. One parity call straight to Ollama
+  with `reasoning_effort:none` returned 0 reasoning chars and 14 tokens, against
+  147 tokens through the route. So "reasoning off" is blocked on a proxy change.
+* An in-band `/no_think` reduced but did not remove reasoning (179 chars, 83 tokens).
+* opencode's own prompt and tool schemas take 21,099 input tokens on a one-word turn.
+* Side effect I caused: the two parity calls reloaded the model at Ollama's
+  default context (`/api/ps` showed 32768). The next route call reloads at 48128.
+
+## Arms
+
+* `default`: the route as served, reasoning on.
+* `nothink`: same task text with ` /no_think` appended. This is the only
+  reasoning reduction the route allows. It is NOT reasoning off.
+* Reasoning off proper: not run. Blocked on the proxy change above.
+
+opencode config: `runner/opencode-qwen.json`, merged over the seat home's
+global config. Model limit context 48,128, output 16,384. The output limit is my
+choice, since no eng-junior Qwen config exists yet. Sampling is opencode's
+default, so runs are not seeded and n=3 per cell carries the variance.
+
+## Task set (frozen in `runner/tasks.py`, checks in the same file)
+
+Ten tasks, T01 to T10, each run 3 times per arm in a fresh fixture
+(`runner/fixture.py`) = 60 runs. One context-fill task, T11, run 3 times per arm.
+Each check reads files and runs python on the fixture's end state. No model
+reads anything. Controls: `runner/test_tasks.py` shows every check fails on the
+untouched fixture and passes on a hand solution (23 passed).
+
+## Measures, defined now
+
+* **Completion:** the check passed. Timeout 600 s counts as not completed.
+* **Tool-call well-formed:** share of tool_use events whose error is not a schema,
+  argument-validation or unknown-tool error. Execution errors (file not found,
+  edit string not found) are counted separately and are not malformed.
+* **Markup leak:** tool-call markup in plain text (`<tool_call>`, `{"name":`, `<function=`).
+* **Right tool:** the run used at least one tool from the task's required set,
+  and T10 used no bash.
+* **finish_reason=length rate:** share of runs with any step ending `length`.
+* **Tokens per task:** sum of opencode step output tokens.
+* **Context ceiling:** `runner/proxy_probes.py ctx`, a needle at the start and one
+  in the middle, at target sizes 8k to 64k. Recorded: HTTP status, prompt_tokens,
+  finish_reason, whether each needle came back.
+* **Speed:** `runner/proxy_probes.py speed`, streaming, a ~21k-token seat-sized
+  system prefix, n=5 cold (unique nonce) and n=5 warm (fixed prefix), idle. Then
+  the same beside sysadmin's 8 GiB hold (COI-3274) if the sysadmin seat runs it.
+  TTFT = first reasoning or content delta. Decode = completion_tokens over first
+  to last delta.
+
+## Predictions (EXPECTED)
+
+* P1 default completion on T01 to T10 is 24/30 or more.
+* P2 tool calls well-formed 95% or more in both arms.
+* P3 finish_reason=length in 2/30 default runs or fewer. Seat output budget is 16,384, not Echo's 4,800.
+* P4 nothink output tokens per task at least 30% below default, with completion within 3 runs of default.
+* P5 T11 context-fill fails at least 2 of 3 runs in each arm. The task needs about 48k tokens of reads on top of 21k of harness.
+* P6 the proxy trims rather than errors above the window. Needle one (start) is lost first, and no request returns a 4xx or 5xx.
+* P7 idle decode 75 to 95 tok/s (COI-3270: 86.3). Cold TTFT on the 21k prefix 8 to 25 s. Warm TTFT under 3 s.
+* P8 held decode 55 to 75 tok/s (COI-3270: 66.1).
+
+## Budget
+
+$0 API spend, local model. EXPECTED tower GPU time 60 to 120 minutes.
