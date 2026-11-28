@@ -1,0 +1,6 @@
+heldA        cold  n=2 prompt= 29681 ttft_med=354.68s ttft_range=354.56-354.79 decode_med=  7.0 range=6.7-7.3 finish=['stop']
+heldA-p350   warm  n=3 prompt=   512 ttft_med=  0.26s ttft_range=0.21-0.3 decode_med= 18.0 range=17.9-18.1 finish=['stop']
+heldB        cold  n=2 prompt= 29681 ttft_med=337.81s ttft_range=337.78-337.85 decode_med=  7.7 range=7.6-7.7 finish=['stop']
+heldB-p350   warm  n=3 prompt=   512 ttft_med=  0.24s ttft_range=0.19-0.29 decode_med= 18.7 range=18.6-18.8 finish=['stop']
+drift2-reload warm  n=1 prompt=   512 ttft_med=  4.53s ttft_range=4.53-4.53 decode_med= 58.2 range=58.2-58.2 finish=['stop']
+drift2-p350  warm  n=6 prompt=   512 ttft_med=  0.12s ttft_range=0.11-0.18 decode_med= 57.5 range=57.4-58.0 finish=['stop']
