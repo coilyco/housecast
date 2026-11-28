@@ -1,0 +1,50 @@
+## arm=default T11 context-fill n=3
+completed            3/3
+timeouts             0
+nonzero rc           0
+harness error events 0
+tool calls           42  error 0  malformed 0
+well-formed share    1.000
+markup leak runs     0
+used required tool   3/3
+used forbidden tool  0
+finish=length runs   0/3
+last finish          {'stop': 3}
+output tok/task      median 6423  mean 7571  max 13154
+max input tokens     36602
+wall s/task          median 142.0  max 359.9
+per task             T11 3/3
+
+## arm=nothink T11 context-fill n=3
+completed            3/3
+timeouts             0
+nonzero rc           0
+harness error events 0
+tool calls           40  error 0  malformed 0
+well-formed share    1.000
+markup leak runs     0
+used required tool   3/3
+used forbidden tool  0
+finish=length runs   0/3
+last finish          {'stop': 3}
+output tok/task      median 6295  mean 7041  max 10016
+max input tokens     33079
+wall s/task          median 203.5  max 277.0
+per task             T11 3/3
+
+## arm=off T11 context-fill n=3
+completed            2/3
+timeouts             0
+nonzero rc           0
+harness error events 0
+tool calls           52  error 0  malformed 0
+well-formed share    1.000
+markup leak runs     0
+used required tool   3/3
+used forbidden tool  0
+finish=length runs   0/3
+last finish          {'stop': 3}
+output tok/task      median 6007  mean 5321  max 6903
+max input tokens     36801
+wall s/task          median 226.1  max 332.5
+per task             T11 2/3
