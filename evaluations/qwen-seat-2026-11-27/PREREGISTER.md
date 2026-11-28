@@ -98,3 +98,17 @@ Requests without the field behave the same, per eng-platform and the control pro
   completion within 3 runs of default (30/30).
 * Default arm result, known at this stamp: 30/30 completed, 0 malformed, 0 length.
   P1 to P3 are already settled and are not restated.
+
+## Added after data, stamped 2026-11-28T03:18:41Z, before these two ran
+
+Neither was pre-registered. Both came out of the context and speed probes.
+
+* C1, ceiling edge: the 45,225-token prompt was intact, and every larger one came back
+  at exactly 24,066 prompt tokens. A ctx sweep with targets 32548, 33114, 33468, 33822,
+  34034 and 34317 aims at measured sizes from 46,000 to 48,500, using the 1.4133
+  tokens-per-target ratio measured at the 32000 target. EXPECTED: intact up to about
+  47,100 (48,128 minus about 1,024 of template and output room), and 24,066 above that.
+* C2, decode against prompt length: idle decode was about 50 tok/s on a 29,681-token
+  prompt, against COI-3270's 86.3 tok/s on Echo turns. Warm speed runs at prefix targets 350
+  and 8000 (about 500 and 11,300 measured), n=5 each. EXPECTED: decode rises as
+  the prompt shortens, reaching 80 tok/s or more at about 500 tokens.
