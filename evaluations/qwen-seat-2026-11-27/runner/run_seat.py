@@ -81,6 +81,7 @@ def run_one(out: Path, arm: str, task_id: str, rep: int) -> dict:
         subprocess.run(cmd, cwd=work, check=True, env=env)
     prompt = task.prompt + (" /no_think" if arm == "nothink" else "")
     env["OPENCODE_CONFIG"] = str(CONFIG)
+    env["PWD"] = str(work)
     start = time.monotonic()
     started = datetime.now(UTC).isoformat(timespec="seconds")
     with (
@@ -89,7 +90,7 @@ def run_one(out: Path, arm: str, task_id: str, rep: int) -> dict:
     ):
         try:
             p = subprocess.run(
-                [OPENCODE, "run", "--format", "json", "-m", MODEL, prompt],
+                [OPENCODE, "run", "--format", "json", "--dir", str(work), "-m", MODEL, prompt],
                 cwd=work,
                 env=env,
                 stdin=subprocess.DEVNULL,
