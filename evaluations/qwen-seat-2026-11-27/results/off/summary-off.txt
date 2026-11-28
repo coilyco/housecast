@@ -1,0 +1,16 @@
+## arm=off T01-T10 n=30
+completed            29/30
+timeouts             0
+nonzero rc           0
+harness error events 0
+tool calls           135  error 0  malformed 0
+well-formed share    1.000
+markup leak runs     0
+used required tool   30/30
+used forbidden tool  0
+finish=length runs   0/30
+last finish          {'stop': 30}
+output tok/task      median 271.0  mean 530  max 2339
+max input tokens     26000
+wall s/task          median 27.05  max 66.4
+per task             T01 3/3  T02 3/3  T03 3/3  T04 3/3  T05 3/3  T06 3/3  T07 3/3  T08 3/3  T09 3/3  T10 2/3
