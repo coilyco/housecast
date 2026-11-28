@@ -94,3 +94,21 @@ reports measurements and makes no recommendation.
 * One discarded run (`results/discarded-cwd-defect/`): opencode followed the inherited `PWD`, not the process cwd, and worked in the runner directory. Fixed in `601cf4d`.
 * Two parity calls straight to Ollama (pre-registration) reloaded the model once at 32,768 context.
 * I wrote the tasks, the checks and the runner, so the subject's criteria and the instrument come from one hand.
+
+## Held re-run, 2026-11-28 04:12Z to 04:53Z (infrastructure 392d2989, operator Spry Turtle)
+
+Command: `runner/speed_summary.py results/probes/speed-heldA.jsonl results/probes/speed-heldB.jsonl results/probes/speed-drift2.jsonl`.
+
+| arm | hold resident (WDDM) | llama-server dedicated / shared MiB | prompt | TTFT median | decode tok/s median (range) |
+|---|---|---|---|---|---|
+| A, touched (`--touch-ms 50`), cold, n=2 | 8,467 MiB on all 111+ lines | 15,528 / 5,180 | 29,681 | 354.68 s | 7.0 (6.7 to 7.3) |
+| A, warm, n=3 | same | same | 512 | 0.26 s | 18.0 (17.9 to 18.1) |
+| B, untouched (`--touch-ms 0`), cold, n=2 | 8,467 MiB on all 480 lines | 15,482 / 5,226 | 29,681 | 337.81 s | 7.7 (7.6 to 7.7) |
+| B, warm, n=3 | same | same | 512 | 0.24 s | 18.7 (18.6 to 18.8) |
+| drift control after a clean reload, n=6 | no hold | 19,777 / 916 | 512 | 0.12 s | 57.5 (57.4 to 58.0) |
+
+* With an 8 GiB hold resident, the 27b pages about 5.1 GiB to system RAM. Decode falls from 50.3 to about 7 tok/s at 29.7k, and from 57.5 to about 18 tok/s at 512. Cold TTFT goes from 23.6 s to about 340 to 355 s. `/api/ps` reports 17.48 GB in VRAM throughout and never shows the paging.
+* **Correction to the first held arm.** In this re-run the untouched hold (arm B) was never evicted. Quick Turtle's 03:27Z eviction to 3,948 MiB did not reproduce. The touched and untouched holds placed the same, so the touch loop changed nothing measurable here. The earlier inference that COI-3270's 66.1 tok/s came from an evicted hold is **unsupported**: what decides which side WDDM demotes is not established.
+* After release, the model stayed paged (5,180 shared) until it was unloaded. Placement recovers only on a reload.
+* **Deviations:** each arm was cut from 15 calls to 2 cold plus 3 warm, because one cold call took about 7 minutes. The first arm A warm call (TTFT 392.2 s) queued behind the cold request I abandoned when I cut the arm, so it is left out of the TTFT median and kept in the raw file. The touch loop added GPU time: the slowest touch went from 0.9 to 8.6 ms, and util read 16% with the model idle (Spry Turtle).
+* Predictions: P9 **held** (the hold stayed at 8 GiB or more and the model paged). P10 **failed, worse than predicted** (7.0 tok/s against 25 to 45). P11 **failed** (no eviction, and decode collapsed the same as arm A).
