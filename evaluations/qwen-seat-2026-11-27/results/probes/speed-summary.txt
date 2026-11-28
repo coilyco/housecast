@@ -1,0 +1,8 @@
+idle         cold  n=5 prompt= 29681 ttft_med= 23.59s ttft_range=23.44-23.67 decode_med= 49.2 range=45.9-53.7 finish=['stop']
+idle         warm  n=5 prompt= 29672 ttft_med=  0.30s ttft_range=0.27-0.34 decode_med= 50.3 range=49.8-50.6 finish=['stop']
+idle-p350    warm  n=5 prompt=   512 ttft_med=  0.12s ttft_range=0.12-0.17 decode_med= 57.5 range=57.3-57.9 finish=['stop']
+idle-p8000   warm  n=5 prompt= 11312 ttft_med=  0.18s ttft_range=0.18-0.21 decode_med= 55.8 range=55.8-56.2 finish=['stop']
+held-reload  warm  n=1 prompt=   512 ttft_med=  5.82s ttft_range=5.82-5.82 decode_med= 58.1 range=58.1-58.1 finish=['stop']
+held         cold  n=5 prompt= 29681 ttft_med= 23.49s ttft_range=23.4-23.54 decode_med= 48.9 range=47.5-51.1 finish=['stop']
+held         warm  n=5 prompt= 29672 ttft_med=  0.32s ttft_range=0.28-0.38 decode_med= 50.3 range=49.9-50.7 finish=['stop']
+held-p350    warm  n=5 prompt=   512 ttft_med=  0.12s ttft_range=0.12-0.13 decode_med= 57.2 range=56.9-57.6 finish=['stop']

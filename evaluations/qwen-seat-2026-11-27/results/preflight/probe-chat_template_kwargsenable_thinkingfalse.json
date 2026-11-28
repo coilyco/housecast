@@ -1,0 +1,1 @@
+{"id":"chatcmpl-fe478613228140e4b3ace4d2814c2fec","object":"chat.completion","created":1795827701,"model":"evaluation/qwen3-8-27b","choices":[{"index":0,"message":{"role":"assistant","content":"391","reasoning_content":"17 * 23 = 17 * 20 + 17 * 3 = 340 + 51 = 391"},"finish_reason":"stop"}],"usage":{"prompt_tokens":25,"completion_tokens":42,"total_tokens":67}}

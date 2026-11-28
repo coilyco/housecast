@@ -1,0 +1,16 @@
+## arm=nothink T01-T10 n=30
+completed            30/30
+timeouts             0
+nonzero rc           0
+harness error events 0
+tool calls           139  error 0  malformed 0
+well-formed share    1.000
+markup leak runs     0
+used required tool   30/30
+used forbidden tool  0
+finish=length runs   0/30
+last finish          {'stop': 30}
+output tok/task      median 494.0  mean 878  max 5196
+max input tokens     27820
+wall s/task          median 30.200000000000003  max 100.1
+per task             T01 3/3  T02 3/3  T03 3/3  T04 3/3  T05 3/3  T06 3/3  T07 3/3  T08 3/3  T09 3/3  T10 3/3
