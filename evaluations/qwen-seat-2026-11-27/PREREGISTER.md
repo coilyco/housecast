@@ -112,3 +112,18 @@ Neither was pre-registered. Both came out of the context and speed probes.
   prompt, against COI-3270's 86.3 tok/s on Echo turns. Warm speed runs at prefix targets 350
   and 8000 (about 500 and 11,300 measured), n=5 each. EXPECTED: decode rises as
   the prompt shortens, reaching 80 tok/s or more at about 500 tokens.
+
+## Held re-run on infrastructure 392d2989 (COI-3821), stamped 2026-11-28T04:07:58Z, before either arm
+
+Operator: sysadmin-senior Spry Turtle. Each arm runs the 27b reloaded on top of
+the hold, then `proxy_probes.py speed`: held cold n=5 and warm n=5 at the 21000
+target (29.7k measured), and warm n=5 at 350 (512 measured).
+
+* Arm A, touched (`--touch-ms 50`). Arm B, control (`--touch-ms 0`, the old hold).
+* P9 (EXPECTED): in A, the hold stays at 8,000 MiB or more dedicated for the whole arm.
+  The 27b then cannot fit (17.48 GB + 8.47 GiB > 24 GiB), so llama-server shared rises
+  well above its idle 916 MiB.
+* P10 (EXPECTED): A's warm decode at 29.7k falls to 25 to 45 tok/s, against idle 50.3.
+  Cold TTFT rises above idle 23.6 s.
+* P11 (EXPECTED): B reproduces the eviction (hold at about 4 GiB) and decode within
+  2 tok/s of idle.
