@@ -405,3 +405,14 @@ def test_a_long_case_context_is_fitted_on_the_shared_screen_not_scrolled() -> No
     screen = (PAGE / "screen.html").read_text(encoding="utf-8")
     assert 'document.querySelector("#sheet-top .case__code")' in screen
     assert "code.scrollHeight > code.clientHeight + 1" in screen
+
+
+def test_the_shared_screen_stops_fitting_and_scrolls_at_the_same_phone_width() -> None:
+    # The stylesheet's phone column and the fit routine's early return must agree on
+    # the breakpoint, or a phone gets a scrolling column with window-sized type.
+    css = (PAGE / "room.css").read_text(encoding="utf-8")
+    html = (PAGE / "screen.html").read_text(encoding="utf-8")
+    widths = set(re.findall(r"@media \(max-width: (\d+)px\) \{\n\s+\.screen #sheet-top", css))
+    assert len(widths) == 1
+    (width,) = widths
+    assert f'matchMedia("(max-width: {width}px)")' in html

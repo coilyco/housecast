@@ -380,3 +380,14 @@ html.attendee[data-hints="off"] .hint, html.screen[data-hints="off"] .hint { dis
 .screen .sheet .answer { padding: 1vmin 1.2vmin; }
 .screen #sheet-old:empty { display: none; }
 .screen .case__code { max-height: 26vh; overflow: hidden; font-size: 13px; }
+/* A phone on /screen: one scrolling column, as the fit above is for a shared window. */
+@media (max-width: 600px) {
+  .screen #sheet-top, .screen #sheet-top .sheet { height: auto; }
+  .screen .sheet__answers { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+  .screen .sheet .answer { overflow: visible; grid-template-rows: auto auto auto; }
+  .screen .sheet .answer__head, .screen .sheet .answer .tally { grid-column: 1 / -1; }
+  .screen .sheet .answer .tally { grid-row: 2; }
+  .screen .sheet .answer__text { grid-row: 3; }
+  .screen .sheet .answer__text { overflow: visible; font-size: 1rem; }
+  .screen .case__code { max-height: none; font-size: 13px; }
+}
