@@ -102,7 +102,14 @@ const openCases = new Set();
 
 /** Fits the case context, then sizes every answer to the largest common size that fits. */
 function fitAnswers() {
+  const phone = matchMedia("(max-width: 600px)").matches;
   const code = document.querySelector("#sheet-top .case__code");
+  if (phone) {
+    // One scrolling column, so the stylesheet's sizes stand and nothing is clipped.
+    if (code) code.style.fontSize = "";
+    document.querySelectorAll("#sheet-top .answer__text").forEach((el) => { el.style.fontSize = ""; });
+    return;
+  }
   if (code) {
     let px = 13;
     code.style.fontSize = `${px}px`;
