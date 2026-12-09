@@ -11,7 +11,7 @@ grade PASS or FAIL. Record and full data contract:
 `subjects.json` alone. Each subject is `{id, label, system}` or
 `{id, label, system_file}`, with optional `color`, `emblem`, `logo`, `role`, and `line` for the page.
 `label` is the seat's canonical creature name, never a session name, and `logo` is a path under the page directory. The pages hold no subject's name, colour, or logo of their own.
-A subject may also name its own `model`, and the room may name a fallback: [`room-models.md`](room-models.md).
+The presenter's name and the last screen's ask are the room's own too: `--presenter-name` (`ROOM_PRESENTER_NAME`) and `--closer-file` (`ROOM_CLOSER_FILE`, JSON `{"line", "links": [{"text", "href"}]}`, links `https`, `http` or `mailto`). Set neither and the pages say "the presenter" and show no closer. They ride the snapshot as `presenter` (COI-2173). A subject may also name its own `model`, and the room may name a fallback: [`room-models.md`](room-models.md).
 
 ## Your own agents
 

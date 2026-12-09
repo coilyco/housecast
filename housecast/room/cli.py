@@ -9,6 +9,7 @@ from pathlib import Path
 import click
 
 from housecast.room.models import ModelRefusedError, Settings
+from housecast.room.presenter import PresenterError, build_presenter
 from housecast.room.server import DEFAULT_PORT, serve
 from housecast.room.store import Room
 from housecast.room.subjects import SubjectsError, load_subjects
@@ -40,6 +41,20 @@ def room() -> None:
     type=click.Path(path_type=Path),
     required=True,
     help="append-only restart log; replayed on start",
+)
+@click.option(
+    "--presenter-name",
+    envvar="ROOM_PRESENTER_NAME",
+    default=None,
+    help="how the pages name whoever runs the room; unset reads as 'the presenter'",
+)
+@click.option(
+    "--closer-file",
+    "closer_path",
+    envvar="ROOM_CLOSER_FILE",
+    type=click.Path(exists=True, dir_okay=False, path_type=Path),
+    default=None,
+    help='JSON {"line", "links": [{"text", "href"}]} for the last screen; unset shows none',
 )
 @click.option("--host", default="0.0.0.0", show_default=True)
 @click.option("--port", default=DEFAULT_PORT, show_default=True)
@@ -122,6 +137,8 @@ def room() -> None:
 def serve_cmd(
     subjects_path: Path,
     log_path: Path,
+    presenter_name: str | None,
+    closer_path: Path | None,
     host: str,
     port: int,
     proxy: str,
@@ -143,7 +160,11 @@ def serve_cmd(
         subjects = load_subjects(subjects_path)
     except SubjectsError as refused:
         raise click.ClickException(str(refused)) from refused
-    state = Room(subjects=subjects, log_path=log_path)
+    try:
+        presenter = build_presenter(presenter_name, closer_path)
+    except PresenterError as refused:
+        raise click.ClickException(str(refused)) from refused
+    state = Room(subjects=subjects, log_path=log_path, presenter=presenter)
     state.load()
     token = os.environ.get("ROOM_CONTROL_TOKEN") or secrets.token_urlsafe(9)
     if "ROOM_CONTROL_TOKEN" not in os.environ:

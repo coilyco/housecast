@@ -14,7 +14,7 @@
 <p class="demo-chip" id="demo-chip" hidden>demo data</p>
 <p class="banner" id="banner" role="status" hidden></p>
 
-<!-- The opening shot, before anything is open. The words are Kai's own, from her deck's cover. -->
+<!-- The opening shot, before anything is open. The words are the session deck's cover. -->
 <main class="wrap opening" id="opening">
   <h1 class="opening__title">Behavioral Divergence Evals</h1>
   <p class="opening__lead">The art of making agents more different, and giving your human brain a more effective way at managing the subagent swarms.</p>
@@ -22,10 +22,9 @@
   <p class="opening__join"><span class="dim">Join on your phone or laptop</span> <span class="mono" id="opening-join"></span></p>
 </main>
 
-<!-- The closer: exactly the three items Kai approved, with no heading (teable:coilyco/inbox#8270). -->
+<!-- The closer: the room's own line and links from its config, then the product's address. No heading. -->
 <main class="wrap closer" id="closer" hidden>
-  <p class="closer__line">As of September 2026, I'm looking for one team to trade weekly feedback and a written outcome for a free or near-free one-quarter pilot of the systems you've seen here, plus the services below them and the agent orchestrators above. If that's you, email me at kai@coilyco.ai.</p>
-  <p class="closer__link mono"><a href="mailto:kai@coilyco.ai">kai@coilyco.ai</a></p>
+  <p class="closer__line" id="closer-line"></p>
   <p class="closer__link mono"><a href="https://github.com/coilyco/housecast">github.com/coilyco/housecast</a></p>
 </main>
 
@@ -154,6 +153,11 @@ function render() {
   const now = Date.now();
   const showCloser = closer && room.phase === "closing";
   $("closer").hidden = !showCloser;
+  if (showCloser) {
+    V.setText($("closer-line"), (room.presenter && room.presenter.closer && room.presenter.closer.line) || "");
+    $("closer-line").hidden = !$("closer-line").textContent;
+    V.closerLinks($("closer"), room, "p", "closer__link mono");
+  }
   // With proposals hidden, submissions is the same waiting room as holding, so it opens on the cover.
   const opening = room.phase === "holding" || (room.phase === "submissions" && !SHOW_PROPOSALS);
   $("opening").hidden = showCloser || !opening;
@@ -176,9 +180,9 @@ function render() {
     if (SHOW_PROPOSALS) eyebrow.classList.add("eyebrow--open");
     V.setText($("title"), SHOW_PROPOSALS ? "Propose a test case" : "Waiting on the presenter");
     $("title").dataset.len = "";
-    // Prepared cases are not proposals, and no proposal's text reaches the recording until Kai picks it.
+    // Prepared cases are not proposals, and no proposal's text reaches the recording until the presenter picks it.
     const proposed = room.prompts.filter((p) => p.source !== "prepared").length;
-    V.setText($("lead"), SHOW_PROPOSALS ? `${proposed} proposed so far. Proposals stay on your screen until Kai promotes one.` : "");
+    V.setText($("lead"), SHOW_PROPOSALS ? `${proposed} proposed so far. Proposals stay on your screen until ${V.presenterName(room)} promotes one.` : "");
     V.setText($("join"), host);
     V.setText($("foot"), "");
     only("join");
@@ -188,7 +192,7 @@ function render() {
     V.setText($("title"), "Now change the compositions");
     $("title").dataset.len = "";
     V.setText($("lead"), "");
-    // The reasons are attendee-typed, so the recording shows the table and Kai reads them aloud.
+    // The reasons are attendee-typed, so the recording shows the table and the presenter reads them aloud.
     V.setHtml($("eval"), V.evalTable(room));
     fitEval();
     V.setText($("foot"), "");

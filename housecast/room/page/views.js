@@ -311,5 +311,28 @@ function setText(el, text) {
   if (el.textContent !== text && !selecting(el)) el.textContent = text;
 }
 
-window.RoomViews = { setText, roundReasons, notes, jevConfidence, who, cast, answerCard, caseCard, split, measure, splitPrompt, sheet, sheetBody, sheetLine, evalTable, failures, setHtml, subjectById };
+/** The room's config names who runs it. With no name it reads "the presenter". */
+function presenterName(room, capital = false) {
+  const name = room && room.presenter && room.presenter.name;
+  if (name) return name;
+  return capital ? "The presenter" : "the presenter";
+}
+
+/** The closer's links go in as nodes, so nothing the config says is read as markup. */
+function closerLinks(container, room, tag, className) {
+  for (const old of container.querySelectorAll("[data-closer]")) old.remove();
+  const links = (room && room.presenter && room.presenter.closer && room.presenter.closer.links) || [];
+  for (const link of [...links].reverse()) {
+    const item = document.createElement(tag);
+    item.dataset.closer = "";
+    if (className) item.className = className;
+    const anchor = document.createElement("a");
+    anchor.href = link.href;
+    anchor.textContent = link.text;
+    item.append(anchor);
+    container.prepend(item);
+  }
+}
+
+window.RoomViews = { presenterName, closerLinks, setText, roundReasons, notes, jevConfidence, who, cast, answerCard, caseCard, split, measure, splitPrompt, sheet, sheetBody, sheetLine, evalTable, failures, setHtml, subjectById };
 })();

@@ -293,7 +293,7 @@ p { margin: 0; }
 .screen .tally__share { font-size: clamp(1.4rem, 4vmin, 2.6rem); }
 .screen .tally__counts { font-size: clamp(0.8rem, 1.8vmin, 1.1rem); }
 
-/* Kai says the instructions aloud. SHOW_HINTS in room.js brings them back. */
+/* The presenter says the instructions aloud. SHOW_HINTS in room.js brings them back. */
 html.attendee[data-hints="off"] .hint, html.screen[data-hints="off"] .hint { display: none; }
 
 /* Look A, the casebook's answer card: a persona rail, the answer first, and one

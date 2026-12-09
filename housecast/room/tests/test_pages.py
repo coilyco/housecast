@@ -269,13 +269,15 @@ def test_the_cases_list_opens_in_the_order_they_were_added() -> None:
     assert 'if (sort === "order") return list.sort((a, b) => a.seq - b.seq);' in present
 
 
-def test_the_closing_line_and_link_are_the_developer_advocates_returned_copy() -> None:
-    """The invitation ends on an email address now, on /screen and on the attendee page."""
-    for name in ("screen.html", "index.html"):
-        html = (PAGE / name).read_text(encoding="utf-8")
-        assert 'href="mailto:kai@coilyco.ai"' in html and "coilysiren.me/setups" not in html, name
+def test_the_closer_and_presenter_name_come_from_the_room_not_the_pages() -> None:
+    """No page names an operator or offers one's address: the snapshot carries both (COI-2173)."""
+    for name in ("screen.html", "index.html", "present.html", "room.js", "views.js"):
+        text = (PAGE / name).read_text(encoding="utf-8")
+        assert not re.search(r"kai|coilysiren|mailto:|one-quarter pilot", text, re.I), name
     screen = (PAGE / "screen.html").read_text(encoding="utf-8")
-    assert "one-quarter pilot" in screen and "email me at kai@coilyco.ai." in screen
+    assert 'id="closer-line"' in screen and 'V.closerLinks($("closer")' in screen
+    index = (PAGE / "index.html").read_text(encoding="utf-8")
+    assert 'V.closerLinks($("closing-links")' in index and "V.presenterName(room, true)" in index
 
 
 def test_a_persona_shows_its_model_label_and_nothing_when_the_snapshot_has_none() -> None:
