@@ -47,6 +47,8 @@ class Room:
     # The presenter's switch on graders' reasons in the attendee snapshot. On means shown.
     reasons_visible: bool = True
     rounds: list[dict[str, Any]] = field(default_factory=list)
+    # Set once at start from the room's own config, never logged. See presenter.py.
+    presenter: dict[str, Any] = field(default_factory=lambda: {"name": None, "closer": None})
     # (round n, device) -> {subject_id: {"verdict", "reason"?}}
     grades: dict[tuple[int, str], dict[str, dict[str, str]]] = field(default_factory=dict)
     _listeners: dict[asyncio.Queue[dict[str, Any]], str] = field(default_factory=dict)
@@ -186,6 +188,7 @@ class Room:
             "prompts": [self._prompt_view(p, view) for p in self.prompts],
             "answers": [self._answer_view(a, view) for a in self.answers.values()],
             "divergence": list(self.divergence.values()),
+            "presenter": self.presenter,
             "rounds": [
                 {**r, "split": self.split(r["n"])} if self.revealed(r["n"], view) else dict(r)
                 for r in self.rounds
@@ -201,7 +204,7 @@ class Room:
             snap["notes"] = [n for n in self.notes() if self.revealed(n["n"], view)]
             snap["failures"] = [f for f in self.failures() if self.revealed(f["n"], view)]
         elif self.phase == "closing":
-            # The recorded screen gets who failed, not the words, until Kai rules.
+            # The recording gets who failed, not the words, until the presenter picks.
             snap["failures"] = [
                 {k: v for k, v in f.items() if k != "reason"} for f in self.failures()
             ]

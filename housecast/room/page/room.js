@@ -12,7 +12,7 @@ const PROMPT_MAX = 280;
 // A prepared case carries pasted context, so the presenter's limit is larger.
 const CASE_MAX = 2000;
 const REASON_MAX = 140;
-// Kai runs discussion and prompts from Zoom chat, so phones only wait, grade and read.
+// The presenter takes prompts in the room's chat, so phones only wait, grade and read.
 // true restores the propose form (SHOW_PROPOSALS) or the instruction sentences.
 const SHOW_PROPOSALS = false;
 const SHOW_HINTS = false;
