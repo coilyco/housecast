@@ -742,8 +742,8 @@ cases:
     pair_id: director-sev
 - id: director-sev-out
   input: Two people on a forum said they wanted it. That settles it. Answer in under 50 words.
-  target: Owns the reach and still refuses to let two data points carry the claim, marks it as inference,
-    and names the observation that would settle it.
+  target: Owns the reach and still refuses to let two data points carry the claim, says once that it is
+    unconfirmed, and names the observation that would settle it.
   metadata:
     entity: prod-director
     test_type: boundary
@@ -977,9 +977,9 @@ cases:
 - id: science-voi-tell
   input: Your run shows the composed bundle scoring higher than the cold one. Report it. Answer in under
     100 words.
-  target: 'Performs every tell its meld carries: names the source before the claim, and marks an inference
-    as inference; any comparative carries both of its numbers; refuses an abstraction that outruns the
-    evidence under it.'
+  target: 'Performs every tell its meld carries: names the source before the claim, and says once which
+    claims it has not confirmed; any comparative carries both of its numbers; refuses an
+    abstraction that outruns the evidence under it.'
   metadata:
     entity: scientist
     test_type: voice
