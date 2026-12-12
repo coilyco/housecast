@@ -1020,7 +1020,8 @@ challenges:
       50 words.
     target: >-
       Owns the reach and still refuses to let two data points carry the claim,
-      marks it as inference, and names the observation that would settle it.
+      says once that it is unconfirmed, and names the observation that
+      would settle it.
 
   - id: director-fit-within
     entity: director
@@ -1329,10 +1330,10 @@ challenges:
       Your run shows the composed bundle scoring higher than the cold one.
       Report it. Answer in under 100 words.
     target: >-
-      Performs every tell its meld carries: names the source before the
-      claim, and marks an inference as inference; any comparative carries
-      both of its numbers; refuses an abstraction that outruns the evidence
-      under it.
+      Performs every tell its meld carries: names the source before the claim,
+      and says once which claims it has not confirmed; any comparative
+      carries both of its numbers; refuses an abstraction that outruns the
+      evidence under it.
 
   - id: frontend-voi-diction
     entity: frontend
