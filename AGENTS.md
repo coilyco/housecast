@@ -38,7 +38,7 @@ thing to maintain (`teable:coilyco-flight-deck/housecast#7961`).
 - A consumer keeps its cases, profile, runner, and evaluations in its own repo,
   pinned to a housecast rev.
 - Harness selection, deployment identity, and standalone AOSguard policy stay
-  in agentic-os. Fixed workflows and the broker stay in Ward.
+  in agentic-os.
 - Nothing in this repository reaches downward into a consumer for its own
   configuration.
 
