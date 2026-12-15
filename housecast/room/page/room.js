@@ -1,5 +1,4 @@
 // The room's shared client: the snapshot, its event stream, or a scripted demo.
-// Contract: teable:coilyco-flight-deck/housecast#8168 (comment 20132).
 (() => {
 "use strict";
 

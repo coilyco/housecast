@@ -6,8 +6,6 @@ readme = "README.md"
 requires-python = ">=3.12"
 license = { text = "MIT" }
 authors = [{ name = "Kai Ase Siren" }]
-# Development Status corrects the 0.0.1 name-claim placeholder, which shipped
-# `1 - Planning` because at that point there was no software behind the name.
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Programming Language :: Python :: 3",

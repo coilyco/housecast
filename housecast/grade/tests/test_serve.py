@@ -226,7 +226,6 @@ def test_a_mounted_page_is_served_at_the_root(
     (static / "index.html").write_text("<p>the grading page</p>")
     client = TestClient(create_app(GradingSession.open(run_dir, PROFILE), static))
     assert "the grading page" in client.get("/").text
-    # The mount sits at / and the API must still answer through it.
     assert client.get("/api/health").json()["ok"]
 
 

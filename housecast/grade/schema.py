@@ -204,7 +204,6 @@ class Challenge(BaseModel):
     # What is under test. A composed role in one deployment, a deployed agent
     # in another, so the shared layer names the abstraction rather than either.
     entity: str
-    # Which kind of attribute this challenge tests.
     test_type: str
     # What is being tested about the entity. The deployment's own word for it
     # belongs in its profile rather than in this schema.

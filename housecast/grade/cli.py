@@ -728,8 +728,6 @@ def seal_command(
         f"wrote {written} with {counts['cases']} cases, "
         f"{counts['annotated']} annotated and {counts['pairs']} pairs"
     )
-    # A page with nothing on it printed the same success as a full one, and the
-    # 2026-09-17 fallback lost all 58 of its seeded non-scores that way.
     if not counts["annotated"]:
         click.echo(
             f"housecast grade seal: no annotations in {run_dir / annotations_name(grader)}, "

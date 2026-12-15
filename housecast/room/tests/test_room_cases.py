@@ -99,7 +99,6 @@ def test_case_round_trip_and_validation() -> None:
     assert (first["text"], first["commitment"], first["source"]) == ("a case", "hold", "prepared")
     assert second["commitment"] == "" and second["source"] == "prepared" and bare.status_code == 201
     assert made.json() == {"id": first["id"], "seq": 1}
-    # Fan-out and scoring ran exactly as for an attendee prompt.
     assert len([a for a in answers["answers"] if a["prompt_id"] == first["id"]]) == len(SUBJECTS)
     assert answers["divergence"][0]["state"] == "done"
 

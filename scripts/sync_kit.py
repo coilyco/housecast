@@ -15,7 +15,6 @@ import sys
 from pathlib import Path
 
 PAGE = Path(__file__).resolve().parent.parent / "housecast/grade/page/index.html"
-# The kit left src/sass/ when the website became a pnpm workspace (#213).
 KIT_REL = "packages/kit/src/_kit.scss"
 
 DECL = re.compile(r"^\s*(--k-[a-z0-9-]+):\s*([^;]+);", re.MULTILINE)
