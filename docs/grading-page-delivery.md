@@ -1,6 +1,6 @@
 # The grading page, payloads and delivery
 
-How [`grading-page.md`](grading-page.md) gets data, and the test proving it needs no network.
+How the grading page gets data, and the test proving it needs no network.
 
 ## Two payloads, one renderer
 

@@ -51,7 +51,7 @@ def read_grader(path: Path) -> str | None:
 
     A filename is the first thing a copy or an export changes, so an identity
     carried only there stops being attributable exactly when someone needs to
-    attribute it. See docs/grading-surfaces.md.
+    attribute it.
     """
     if not path.exists():
         return None

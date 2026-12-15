@@ -64,7 +64,7 @@ def entity_header(console: Console, projection: dict[str, Any], entity: str) -> 
 
     The projection is the deployment's own entity description, because its
     field names are the deployment's words. This layer renders lines rather than reading a
-    shape it would then have to know. See docs/grading.md.
+    shape it would then have to know.
 
     The lines come from `pin.charter_lines` so the digest covers what a grader
     is actually shown. A pin over a projection this function does not use would

@@ -2,7 +2,7 @@
 
 The page ships with `null` in its slot and stays that way. Sealing produces a
 new file somewhere else, because a committed payload is a record of somebody's
-board and the tracked page is not where one lives. See docs/grading-page.md.
+board and the tracked page is not where one lives.
 """
 
 from __future__ import annotations

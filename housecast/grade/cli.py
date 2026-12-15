@@ -525,7 +525,7 @@ def disagreement(
         raise SystemExit(1)
 
     # A glob is what puts a calibrated grader here, and one who agrees moves the case
-    # set without moving the rate. See docs/grading-surfaces.md and housecast#7163.
+    # set without moving the rate. See housecast#7163.
     declared, found = set(testers), set(graders)
     if declared != found:
         for name in sorted(found - declared):
@@ -657,7 +657,6 @@ def serve_command(
     """Hold one run open for grading in a browser."""
     intro(context)
     # An unmounted page reads as a working session until a grader opens it.
-    # See docs/grading-surfaces.md.
     if static is None and not no_page:
         static = seal_mod.PAGE.parent
     profile = load_profile(profile_path)

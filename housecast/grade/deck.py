@@ -3,7 +3,7 @@
 `present` serves a deck rather than a run directory, and that is the whole
 safety design. A deck is built, scanned, and looked at before it reaches a room,
 so no path runs from an open grading session to a projector. The commitments
-block is authored exercise content, not this module's. See docs/deck.md.
+block is authored exercise content, not this module's.
 """
 
 from __future__ import annotations
@@ -19,7 +19,7 @@ from housecast.grade.schema import Annotation, DatasetEntry
 DECK_FORMAT = "housecast.deck.v1"
 
 # Every slug the audience never sees, withheld here rather than suppressed in a
-# page. See docs/deck.md.
+# page.
 WITHHELD = ("entity", "test_type", "attribute", "pair_id", "half", "seed", "required_tool")
 
 

@@ -1,5 +1,5 @@
-# Publish housecast when a housecast-v* tag is pushed. The gates, tokens, testpypi
-# rehearsal and tag guard are explained in docs/publishing.md.
+# Publish housecast when a housecast-v* tag is pushed. PyPI accepts a filename once,
+# so the tag guard and `just check` both run before the build.
 
 name: publish
 

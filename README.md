@@ -70,8 +70,7 @@ housecast = { git = "https://github.com/coilyco/housecast.git", tag = "housecast
 
 That is the same shape the estate already uses for `aos-eval`. Add the `eval`
 extra when the consumer needs the grader rather than the base package alone.
-Once a `housecast-v*` tag has run the train in
-[`docs/publishing.md`](docs/publishing.md), `pip install housecast` is the
+Once a `housecast-v*` tag has run the release train, `pip install housecast` is the
 shorter path.
 
 ## Layout

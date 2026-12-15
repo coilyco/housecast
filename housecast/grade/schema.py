@@ -39,7 +39,7 @@ class NonScore(StrEnum):
     dimension can simply fail to apply to a case. Collapsing that into a pass
     inflates the board, and collapsing it into a fail blames the subject for
     the instrument. Each of these keeps a case on the board and out of the
-    denominator. See docs/grading-non-scores.md.
+    denominator.
     """
 
     # Nothing was claimed, so there is nothing to check.
@@ -195,7 +195,7 @@ class Challenge(BaseModel):
 
     A declaration derives it unwritten, carrying only what the declaration
     knows, and a human writes the prompt into it. Both states are one type, so `written` is
-    the gate rather than a second model. See docs/grading.md.
+    the gate rather than a second model.
     """
 
     model_config = ConfigDict(frozen=True, extra="ignore")
@@ -207,7 +207,7 @@ class Challenge(BaseModel):
     # Which kind of attribute this challenge tests.
     test_type: str
     # What is being tested about the entity. The deployment's own word for it
-    # belongs in its profile rather than in this schema. See docs/grading.md.
+    # belongs in its profile rather than in this schema.
     attribute: str | None = None
     # The question, as one string or as a transcript ending on the turn under
     # test. A deployment whose subject is conversational needs the second.
@@ -217,7 +217,7 @@ class Challenge(BaseModel):
     half: Half | None = None
     pair_id: str | None = None
     # An expectation on the answer's shape rather than its prose, checked by
-    # the runner and carried as a note. See docs/grading.md.
+    # the runner and carried as a note.
     required_tool: str = ""
     seed: str = ""
 
