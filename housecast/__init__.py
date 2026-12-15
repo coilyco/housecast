@@ -1,7 +1,4 @@
-"""housecast: the grader. A consumer brings its cases, profile, and runner.
-
-See docs/grading.md.
-"""
+"""housecast: the grader. A consumer brings its cases, profile, and runner."""
 
 from __future__ import annotations
 

@@ -3,7 +3,7 @@
 Every challenge is answered by compiling a context and sending one model call,
 so the board carries the compiled context rather than the recipe, and a runner
 needs to know nothing about how it was built. This layer defines and validates
-a board and does not run one. See docs/grading.md.
+a board and does not run one.
 """
 
 from __future__ import annotations

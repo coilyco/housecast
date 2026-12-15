@@ -3,7 +3,7 @@
 The reverse of `export.py`: one run held open for one grader on loopback, private
 fields handed to the page, every decision written back to `annotations.yaml`. The
 split is the safety property. A built artifact embeds only the public export, so
-the file on a projector cannot leak a critique. See docs/grading.md.
+the file on a projector cannot leak a critique.
 """
 
 from __future__ import annotations
@@ -37,7 +37,7 @@ if TYPE_CHECKING:  # fastapi rides the eval extra and is imported lazily
     from fastapi import FastAPI
 
 # A new wire format takes this package's name rather than another `aos-eval.*`
-# id. See docs/grading.md.
+# id.
 GRADING_FORMAT = "housecast.grading.v1"
 
 DEFAULT_PORT = 8765
@@ -109,7 +109,7 @@ class GradingSession:
         entity_order = list(projection.get("entity_order", [])) if projection else None
         entries = annotation_order(load_dataset(dataset_path), profile, entity_order)
         # Costs the charter locality annotation_order exists for, buys covering
-        # the least stable cases first. docs/grading-surfaces.md carries why.
+        # the least stable cases first.
         ranked = queue_path(run_dir / "dataset.yaml")
         if use_queue and ranked.exists():
             entries, _ = order_by_queue(entries, load_queue(ranked))

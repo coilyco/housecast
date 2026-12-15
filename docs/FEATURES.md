@@ -5,12 +5,12 @@ Coarse inventory of the major capabilities housecast ships.
 ## Shipped
 
 * **The grading half.** `housecast grade` under the `eval` extra: schema, pairing, annotation,
-  taxonomy, export, `grade serve`, and `grade pin`. See [`grading.md`](grading.md).
+  taxonomy, export, `grade serve`, and `grade pin`.
 * **The grading page.** One card per pair, both halves side by side, evidence highlighted.
-  One file, no build step. See [`grading-page.md`](grading-page.md).
-* **Observational boards.** From replies a subject already gave, so a cell can be decided and not a verdict. [`grading-non-scores.md`](grading-non-scores.md).
+  One file, no build step.
+* **Observational boards.** From replies a subject already gave, so a cell can be decided and not a verdict.
 * **The room-facing half.** `grade deck` builds a scanned, slug-free deck and `grade present` serves
-  it with anonymous voting. [`presenting.md`](presenting.md), [`deck.md`](deck.md).
+  it with anonymous voting.
 * **The variant search.** Reads every variant against a measured noise floor and labels overfitting
   and overselling rather than netting them. `teable:coilyco-flight-deck/housecast#7802`.
 * **The MCP tool-description loop.** `housecast mcpeval`, under `eval` and `mcp`: an HTTP MCP subject
@@ -22,11 +22,10 @@ Coarse inventory of the major capabilities housecast ships.
   rounds: `evaluations/jevroute-eco/`, `teable:coilyco/sirens-echo#8221`.
 * **The live room.** `housecast room serve` under the `room` extra: prompt intake, fan-out to every
   subject, a divergence score, and a restart log. [`room.md`](room.md).
-  Prompt commitments and presenter-prepared cases: [`room-cases.md`](room-cases.md).
-  Its attendee, shared-screen, and presenter pages: [`room-display.md`](room-display.md).
+  It includes prompt commitments, presenter-prepared cases, and attendee, shared-screen, and presenter pages.
 * **The evalkit board runner.** `just evalkit-run` and the verbs around it fan the agent-compose
   behavior board out through Inspect. Dependencies sit in a group, not the package. See the README layout.
-* **The PyPI release train.** A pushed `housecast-v*` tag gates, builds and uploads. [`publishing.md`](publishing.md).
+* **The PyPI release train.** A pushed `housecast-v*` tag gates, builds and uploads.
 
 ## Not shipped
 

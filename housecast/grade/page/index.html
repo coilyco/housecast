@@ -17,12 +17,11 @@
     housecast.grading.v1   from GET /api/session, carries the private half
     aos-eval.export.v1     embedded below, public only
 
-  See docs/grading-page.md.
 -->
 
 <style>
 /* Roboto, the site's own face. The files sit beside this page so `serve` and
-   `present` resolve them relatively. See grading-page-palette.md. */
+   `present` resolve them relatively. */
 @font-face {
   font-family: "Roboto";
   font-style: normal;
@@ -57,8 +56,9 @@
   Vendored from coilyco-bridge/website@ba90beb, packages/kit/src/_kit.scss.
   Re-vendor with `just sync-kit ../website`, which also checks for drift.
 
-  Where this board deliberately parts from the kit, and why:
-  docs/grading-page-palette.md.
+  Where this board deliberately parts from the kit: type starts below the kit's 16px
+  floor because 105 cases do not fit a projector at it, mono is the system stack, and
+  components are not adopted.
 */
 :root {
   color-scheme: dark;
@@ -212,7 +212,6 @@
   --accent-on-wash: var(--k-b-700);
   --accent-fg:      var(--k-w-50);
 
-  /* On paper the response keeps the white card it always had. */
   --quote-bg:   var(--k-w-50);
   --quote-ink:  var(--k-p-900);
   --quote-dim:  var(--k-dim-p);
@@ -316,8 +315,7 @@ button { font: inherit; color: inherit; }
 .page { min-height: 100%; display: flex; flex-direction: column; }
 
 /* ---------------------------------------------------------------- shell */
-/* The site opens every page on crumbs, then a display title, then its columns.
-   See docs/grading-page-palette.md. */
+/* The site opens every page on crumbs, then a display title, then its columns. */
 .board-head {
   width: 100%;
   padding: 2.75rem 0 2.25rem;
@@ -404,7 +402,7 @@ button { font: inherit; color: inherit; }
   overflow-wrap: anywhere;
 }
 /* The rail is a fixed column, so the display size steps down rather than
-   wrapping the board's name to four lines. See grading-page-treatment.md. */
+   wrapping the board's name to four lines. */
 @media (max-width: 60rem) {
   .run-name { font-size: clamp(1.75rem, 7vw, 2.25rem); }
 }
@@ -1128,7 +1126,7 @@ function el(tag, cls, text) {
 }
 
 // A null label leaves the block unlabelled, which is how the prompt and the
-// pass criterion read now. See docs/grading-page-palette.md.
+// pass criterion read now.
 function field(label, text, cls) {
   var wrap = el("div", "field");
   if (label) wrap.appendChild(el("div", "field-l", label));
@@ -1367,7 +1365,7 @@ function cssEscape(value) {
 }
 
 /* The span is anchored by selection rather than retyped, which is the one thing
-   the browser changes about the loop. See docs/grading-surfaces.md. */
+   the browser changes about the loop. */
 function takeSelection(kase) {
   var selection = window.getSelection();
   var text = selection ? String(selection) : "";

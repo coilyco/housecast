@@ -11,7 +11,7 @@ grade PASS or FAIL. Record and full data contract:
 `subjects.json` alone. Each subject is `{id, label, system}` or
 `{id, label, system_file}`, with optional `color`, `emblem`, `logo`, `role`, and `line` for the page.
 `label` is the seat's canonical creature name, never a session name, and `logo` is a path under the page directory. The pages hold no subject's name, colour, or logo of their own.
-The presenter's name and the last screen's ask are the room's own too: `--presenter-name` (`ROOM_PRESENTER_NAME`) and `--closer-file` (`ROOM_CLOSER_FILE`, JSON `{"line", "links": [{"text", "href"}]}`, links `https`, `http` or `mailto`). Set neither and the pages say "the presenter" and show no closer. They ride the snapshot as `presenter` (COI-2173). A subject may also name its own `model`, and the room may name a fallback: [`room-models.md`](room-models.md).
+The presenter's name and the last screen's ask are the room's own too: `--presenter-name` (`ROOM_PRESENTER_NAME`) and `--closer-file` (`ROOM_CLOSER_FILE`, JSON `{"line", "links": [{"text", "href"}]}`, links `https`, `http` or `mailto`). Set neither and the pages say "the presenter" and show no closer. They ride the snapshot as `presenter` (COI-2173). A subject may also name its own `model`, and the room may name a fallback.
 
 ## Your own agents
 
@@ -23,14 +23,14 @@ Any OpenAI-compatible endpoint runs a room, set by three variables. Copy the fol
 
 The defaults are the author's: `http://ser8:8080` is a tailnet host, `evaluation/deepseek-v4-pro` a route on it, and `jev-1.13.0` (`ROOM_JEV_MODEL`) a scoring model at `<base>/v1/systemone`. Without a Jev endpoint every score falls back to word overlap, which the presenter page marks `*`. Answers are unaffected.
 
-`ROOM_CONTROL_TOKEN` gates the presenter, or one is minted and printed. Behind a proxy or CDN: [`room-site.md`](room-site.md). The restart log: [`room-models.md`](room-models.md#restart).
+`ROOM_CONTROL_TOKEN` gates the presenter, or one is minted and printed.
 
 ## Surfaces
 
 `GET /api/room` is the snapshot and `/api/room/events` streams the same shapes
 with a `rev`. `?view=screen` withholds unpicked prompt text. Answer text shows
 once its prompt is picked, and grades travel as a count until the split.
-`/api/control/*` is the presenter. Commitments, prepared cases: [`room-cases.md`](room-cases.md).
+`/api/control/*` is the presenter.
 
 ## Answers and scores
 

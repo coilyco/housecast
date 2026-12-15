@@ -3,7 +3,7 @@
 It submits a prompt and grades a round, so it writes to that room's log: run it
 against a dev or rehearsal room, never the live one. The presenter's moves go
 through the control API with the room's token. Step 4 (lock the phone) needs a
-real device and is left to the phone checklist. docs/room-site.md.
+real device and is left to the phone checklist.
 
     just room-engine-pass --base https://room.example --token-file /path/token --writes
 """

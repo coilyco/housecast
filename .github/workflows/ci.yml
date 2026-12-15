@@ -1,4 +1,5 @@
-# The gate on a GitHub-hosted runner. Toolchain-as-action rationale: docs/ci.md.
+# The gate on a GitHub-hosted runner. setup-ci installs just, uv and pre-commit, so
+# `just check` runs here unchanged.
 
 name: ci
 

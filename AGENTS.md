@@ -91,7 +91,7 @@ uses for `aos-eval`.
 builds and uploads a pushed tag to PyPI, where a version is accepted once and
 cannot be replaced. Bump
 `housecast/__init__.py` first, since the train refuses a tag that disagrees
-with it. See [`docs/publishing.md`](docs/publishing.md).
+with it.
 
 **Pin `housecast-v0.1.4` or later.** The four tags below it were cut during the
 migration and each is broken in some way: `v0.1.0` was force-moved, `v0.1.1`

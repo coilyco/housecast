@@ -15,8 +15,7 @@ from typing import Any
 
 from housecast.mcpeval.runner import Trial
 
-# The six dimensions of the brief, and which evidence each reads:
-# docs/grading.md has the split.
+# The six dimensions of the brief.
 OUTCOME = "outcome"
 SELECTION = "selection"
 PRECONDITION = "precondition"

@@ -2,7 +2,6 @@
 
 The pages call the API relative (`api/room`), so the site is same-origin: the
 distribution serves these files and forwards `/api/*` to the room server.
-docs/room-site.md.
 """
 
 from __future__ import annotations

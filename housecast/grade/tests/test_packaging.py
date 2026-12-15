@@ -62,7 +62,7 @@ def test_committed_run_evidence_stays_out_of_the_sdist() -> None:
 
 
 def test_no_runner_reaches_the_dependency_set() -> None:
-    """The engine core stays installable without a runner. See docs/grading.md."""
+    """The engine core stays installable without a runner."""
     config = tomllib.loads((ROOT / "pyproject.toml").read_text())
     names = " ".join(config["project"]["dependencies"]).lower()
     for runner in ("inspect-ai", "openai", "anthropic", "litellm"):

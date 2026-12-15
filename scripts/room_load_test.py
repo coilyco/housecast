@@ -3,7 +3,7 @@
 Each attendee is an SSE client with its own device token. Every client must see every
 page swap with no `rev` gap, and each subject's queue wait, run time and failures under
 the fan-out are measured. It writes to the room's log, so run it against a dev or
-rehearsal room. The token comes from a 0600 file. docs/room-load.md.
+rehearsal room. The token comes from a 0600 file.
 """
 
 from __future__ import annotations

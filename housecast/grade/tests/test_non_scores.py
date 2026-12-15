@@ -1,7 +1,4 @@
-"""A cell that is not a verdict, and the counts that must not divide by one.
-
-See docs/grading-non-scores.md.
-"""
+"""A cell that is not a verdict, and the counts that must not divide by one."""
 
 from __future__ import annotations
 

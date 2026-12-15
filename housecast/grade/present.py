@@ -3,7 +3,7 @@
 `serve` stays on loopback and this listens openly. They are separate processes
 so a wrong flag cannot serve a grader's critique to a room. Nothing is
 authenticated (inbox#472) and votes live in memory only. The presenter's control
-is the one gated capability. See docs/presenting.md.
+is the one gated capability.
 """
 
 from __future__ import annotations
@@ -117,7 +117,7 @@ class Presentation:
             payload["prompt"] = current.prompt
             payload["response"] = current.response
         # A count while open, never a direction: a running split anchors later
-        # voters to the early ones. See docs/presenting.md.
+        # voters to the early ones.
         if self.state == "open":
             payload["votes_cast"] = len(self.votes.get(self.round_index, {}))
         if self.reached("split"):

@@ -1,7 +1,7 @@
 "use strict";
 
 /* The room's client. Polls GET /api/state and renders only the keys the
-   current payload holds - see docs/presenting.md for what each state adds. */
+   current payload holds. */
 
 var POLL_MS = 1500;
 var STATE_URL = "/api/state";

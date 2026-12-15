@@ -1,5 +1,5 @@
-# A task is a capability, not a test case. Why twenty prompts and what the model
-# never sees: docs/mcp-tasks.md.
+# A task is a capability, not a test case. Past ten prompts, each costs machine time
+# rather than review time. Nothing here reaches the model: `rules` is the grader's.
 task: transcribe-video
 title: Transcribe a video
 capability: Get the spoken words out of a media file and give them to the user as text.

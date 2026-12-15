@@ -4,8 +4,7 @@
 #
 # Without them `grade serve` falls back to the built-in three-type profile,
 # whose label sets differ from the rendered one, and the pin check then reports
-# drift on every voice case against a board that has not moved. See
-# the grading-surfaces page in housecast's docs.
+# drift on every voice case against a board that has not moved.
 set -e
 
 if [ $# -eq 0 ]; then

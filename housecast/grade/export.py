@@ -82,7 +82,7 @@ class ExportRun:
     includes_private: bool = False
     provenance: dict[str, Any] = field(default_factory=dict)
     # Readings only. Grading is gated on the format string, so this cannot turn
-    # an export into a grading surface. See docs/grading-surfaces.md.
+    # an export into a grading surface.
     readings: dict[str, dict[str, str]] = field(default_factory=dict)
 
     def to_dict(self) -> dict[str, Any]:

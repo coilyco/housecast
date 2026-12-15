@@ -1,4 +1,4 @@
-"""Presenter controls on a case: delete it, run its round again. See docs/room-cases.md."""
+"""Presenter controls on a case: delete it, run its round again."""
 
 from __future__ import annotations
 

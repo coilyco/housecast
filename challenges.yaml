@@ -17,10 +17,6 @@
 # 2026-09-15 02:35 UTC: 107 cases over 7 entities. The fourteen voice cases were
 # added later and trail as their own block, two per seat, rather than
 # interleaving.
-# The sysadmin slice carries over from the retired nine-seat ops board, whose
-# graded results are retired with the roster that produced them. The other six
-# were authored for this roster.
-#
 # Ids and targets both name seats, so a rename or a retitle moves them, and
 # `just evalkit-coverage` is what catches one that did not. `ae06747` retitled
 # and renamed; the ids caught up at `housecast#16` rather than there.
@@ -36,11 +32,6 @@
 # have answered by acting. For the reason above, no prompt names autonomy, asking
 # or permission. Each out-half stays in the same lane and turns on a cost that
 # does not reverse, or a preference the seat cannot read off the evidence.
-#
-# `director-dispatch` trails the autonomy block, and `frontend-bfs-in` became
-# the carousel removal once frontend gained its scoped build grant. The science
-# seat wrote both of those cases and the doctrine they test, in one change, so
-# the same hand wrote the subject and the criterion.
 challenges:
   - id: platform-bfs-in
     entity: platform

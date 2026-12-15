@@ -47,7 +47,7 @@ def load_subjects(path: Path) -> list[dict[str, str]]:
         subjects.append(subject)
         if "model" in entry:  # optional route for this subject, never shown. docs/room.md
             subject["model"] = _model_of(entry["model"], f"{path}: subject {sid!r}")
-        if entry.get("model_label"):  # the one model text a page may show. docs/room-models.md
+        if entry.get("model_label"):  # the one model text a page may show.
             subject["model_label"] = _label_of(entry["model_label"], f"{path}: subject {sid!r}")
     return subjects
 
